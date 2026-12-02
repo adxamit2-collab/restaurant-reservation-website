@@ -1,0 +1,260 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --dark: #1c1917;
+  --gold: #c9a24b;
+  --cream: #faf6ef;
+  --muted: #78716c;
+}
+
+body {
+  font-family: Georgia, 'Times New Roman', serif;
+  background: var(--cream);
+  color: var(--dark);
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  background: rgba(28, 25, 23, 0.95);
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 6%;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 24px;
+  letter-spacing: 2px;
+}
+
+.logo span {
+  color: var(--gold);
+}
+
+.site-header nav a {
+  color: #e7e5e4;
+  text-decoration: none;
+  margin-left: 26px;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.site-header nav a:hover {
+  color: var(--gold);
+}
+
+.hero {
+  min-height: 82vh;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+    url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600')
+      center / cover;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #fff;
+  padding: 40px 20px;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 6vw, 64px);
+  font-weight: normal;
+}
+
+.hero h1 em {
+  color: var(--gold);
+}
+
+.hero p {
+  margin: 18px 0 30px;
+  font-family: Arial, sans-serif;
+  color: #e7e5e4;
+  max-width: 520px;
+  line-height: 1.6;
+}
+
+.btn {
+  background: var(--gold);
+  color: #1c1917;
+  border: none;
+  padding: 15px 36px;
+  font-size: 15px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  font-family: Arial, sans-serif;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.btn:hover {
+  background: #b08d3e;
+}
+
+section {
+  padding: 80px 6%;
+}
+
+h2 {
+  text-align: center;
+  font-size: 36px;
+  font-weight: normal;
+  margin-bottom: 12px;
+}
+
+.sub {
+  text-align: center;
+  color: var(--muted);
+  font-family: Arial, sans-serif;
+  margin-bottom: 44px;
+}
+
+.menu-filters {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 36px;
+}
+
+.filter-btn {
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  padding: 9px 20px;
+  border: 1px solid var(--gold);
+  background: transparent;
+  color: var(--dark);
+  cursor: pointer;
+  border-radius: 999px;
+}
+
+.filter-btn.active {
+  background: var(--gold);
+  color: #fff;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 28px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.dish {
+  background: #fff;
+  padding: 26px;
+  border-top: 3px solid var(--gold);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+}
+
+.dish h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 20px;
+  font-weight: normal;
+}
+
+.dish h3 .price {
+  margin-left: auto;
+  color: var(--gold);
+}
+
+.dish h3 .spicy {
+  font-size: 14px;
+}
+
+.dish-category {
+  color: var(--gold);
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+.dish p:last-child {
+  color: var(--muted);
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-top: 8px;
+}
+
+.book {
+  background: var(--dark);
+  color: #fff;
+}
+
+.book h2 {
+  color: #fff;
+}
+
+.book .sub {
+  color: #a8a29e;
+}
+
+.book form {
+  max-width: 640px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.book form input,
+.book form select {
+  padding: 14px;
+  border: 1px solid #44403c;
+  background: #292524;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+  width: 100%;
+}
+
+.book form .full {
+  grid-column: 1 / -1;
+}
+
+.confirm {
+  max-width: 640px;
+  margin: 22px auto 0;
+  background: #14532d;
+  color: #fff;
+  padding: 16px 20px;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  border-radius: 4px;
+  line-height: 1.6;
+}
+
+footer {
+  background: #0c0a09;
+  color: #a8a29e;
+  text-align: center;
+  padding: 34px 20px;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+@media (max-width: 640px) {
+  .book form {
+    grid-template-columns: 1fr;
+  }
+
+  .site-header nav a {
+    margin-left: 14px;
+  }
+}
