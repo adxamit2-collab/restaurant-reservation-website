@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saffron Table — Restaurant & Reservations</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{--dark:#1c1917;--gold:#c9a24b;--cream:#faf6ef;--muted:#78716c}
+  body{font-family:Georgia,'Times New Roman',serif;background:var(--cream);color:var(--dark)}
+  header{position:sticky;top:0;background:rgba(28,25,23,.95);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:16px 6%;z-index:10}
+  .logo{font-size:24px;letter-spacing:2px}.logo span{color:var(--gold)}
+  nav a{color:#e7e5e4;text-decoration:none;margin-left:26px;font-family:Arial,sans-serif;font-size:14px;letter-spacing:1px}
+  nav a:hover{color:var(--gold)}
+  .hero{min-height:82vh;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600') center/cover;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#fff;padding:40px 20px}
+  .hero h1{font-size:clamp(38px,6vw,64px);font-weight:normal}
+  .hero h1 em{color:var(--gold)}
+  .hero p{margin:18px 0 30px;font-family:Arial,sans-serif;color:#e7e5e4;max-width:520px;line-height:1.6}
+  .btn{background:var(--gold);color:#1c1917;border:none;padding:15px 36px;font-size:15px;letter-spacing:1px;cursor:pointer;font-family:Arial,sans-serif;font-weight:bold;text-decoration:none}
+  .btn:hover{background:#b08d3e}
+  section{padding:80px 6%}
+  h2{text-align:center;font-size:36px;font-weight:normal;margin-bottom:12px}
+  .sub{text-align:center;color:var(--muted);font-family:Arial,sans-serif;margin-bottom:44px}
+  .menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;max-width:1100px;margin:0 auto}
+  .dish{background:#fff;padding:26px;border-top:3px solid var(--gold);box-shadow:0 4px 18px rgba(0,0,0,.06)}
+  .dish h3{display:flex;justify-content:space-between;font-size:20px;font-weight:normal}
+  .dish h3 span{color:var(--gold)}
+  .dish p{color:var(--muted);font-family:Arial,sans-serif;font-size:14px;line-height:1.6;margin-top:8px}
+  .book{background:var(--dark);color:#fff}
+  .book h2{color:#fff}.book .sub{color:#a8a29e}
+  form{max-width:640px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  form input,form select{padding:14px;border:1px solid #44403c;background:#292524;color:#fff;font-family:Arial,sans-serif;font-size:15px;width:100%}
+  form .full{grid-column:1/-1}
+  #confirm{display:none;max-width:640px;margin:22px auto 0;background:#14532d;padding:16px 20px;font-family:Arial,sans-serif;text-align:center;border-radius:4px}
+  footer{background:#0c0a09;color:#a8a29e;text-align:center;padding:34px 20px;font-family:Arial,sans-serif;font-size:14px;line-height:1.8}
+  @media(max-width:640px){form{grid-template-columns:1fr}nav a{margin-left:14px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">SAFFRON <span>TABLE</span></div>
+  <nav><a href="#menu">MENU</a><a href="#book">RESERVE</a><a href="#contact">CONTACT</a></nav>
+</header>
+
+<div class="hero">
+  <h1>Where every meal becomes<br>a <em>celebration</em></h1>
+  <p>Contemporary dishes inspired by South Asian flavours, served in the heart of the city. Open daily 12pm – 11pm.</p>
+  <a class="btn" href="#book">BOOK A TABLE</a>
+</div>
+
+<section id="menu">
+  <h2>Chef's Specials</h2>
+  <p class="sub">Made fresh every day with locally sourced ingredients</p>
+  <div class="menu-grid">
+    <div class="dish"><h3>Old Dhaka Biryani <span>$14</span></h3><p>Fragrant basmati layered with slow-cooked beef, saffron and crispy onions.</p></div>
+    <div class="dish"><h3>Grilled Hilsha <span>$18</span></h3><p>The king of fish, marinated in mustard and herbs, grilled to order.</p></div>
+    <div class="dish"><h3>Butter Chicken <span>$13</span></h3><p>Tandoor-roasted chicken folded into a rich tomato-butter gravy.</p></div>
+    <div class="dish"><h3>Vegetable Khichuri <span>$9</span></h3><p>Comforting lentil and rice khichuri with seasonal vegetables and ghee.</p></div>
+    <div class="dish"><h3>Beef Kala Bhuna <span>$15</span></h3><p>Chattogram-style beef slow-braised in dark spices until it melts.</p></div>
+    <div class="dish"><h3>Firni Dessert <span>$5</span></h3><p>Chilled rice pudding with pistachio — the perfect sweet ending.</p></div>
+  </div>
+</section>
+
+<section class="book" id="book">
+  <h2>Reserve Your Table</h2>
+  <p class="sub">We hold reservations for 15 minutes past the booking time</p>
+  <form id="resForm">
+    <input type="text" id="name" placeholder="Your name" required>
+    <input type="tel" id="phone" placeholder="Phone number" required>
+    <input type="date" id="date" required>
+    <select id="guests"><option>2 Guests</option><option>3 Guests</option><option>4 Guests</option><option>5 Guests</option><option>6+ Guests</option></select>
+    <select id="time" class="full"><option>12:30 PM</option><option>1:30 PM</option><option>7:00 PM</option><option>8:00 PM</option><option>9:00 PM</option></select>
+    <button class="btn full" type="submit">CONFIRM RESERVATION</button>
+  </form>
+  <div id="confirm"></div>
+</section>
+
+<footer id="contact">
+  Saffron Table • 24 Food Street, Dhaka • +880 1XXX-XXXXXX<br>
+  Open daily 12pm – 11pm • © 2026 Saffron Table
+</footer>
+
+<script>
+  document.getElementById('resForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var n=document.getElementById('name').value, d=document.getElementById('date').value,
+        t=document.getElementById('time').value, g=document.getElementById('guests').value;
+    var c=document.getElementById('confirm');
+    c.style.display='block';
+    c.textContent='Thank you, '+n+'! Your table for '+g+' is reserved on '+d+' at '+t+'. We look forward to serving you.';
+    this.reset();
+  });
+</script>
+</body>
+</html>
